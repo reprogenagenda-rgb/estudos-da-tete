@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Estudos da Tété 🌟 | AT V1.6</title>
-<meta name="description" content="Estudos da Tété V1.6: app educativo infantil com aulas ilustradas, respostas misturadas, áudio, revisão e desempenho.">
+<title>Estudos da Tété 🌟 | AT V2.0</title>
+<meta name="description" content="Estudos da Tété V2.0: app educativo infantil com aulas ilustradas, respostas misturadas, áudio, revisão e desempenho.">
 <meta name="theme-color" content="#FF6B35">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -20,20 +20,34 @@
 .result{text-align:center;padding-bottom:24px}.big{font-size:68px;animation:pop .4s ease}.result h2{font-size:28px;font-weight:1000}.score{width:112px;height:112px;border-radius:50%;background:var(--c);color:white;margin:16px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow)}.score strong{font-size:38px}.score span{font-weight:800}.msg{margin:14px 16px;background:white;border-radius:20px;box-shadow:var(--shadow);padding:15px;text-align:left;font-weight:800;font-size:14px;line-height:1.45}.actions{padding:0 16px;display:flex;flex-direction:column;gap:10px}.review-list{padding:16px;display:flex;flex-direction:column;gap:12px}.review-card{background:white;border-radius:18px;box-shadow:var(--shadow);padding:14px;border-left:6px solid #22C55E}.review-card.bad{border-left-color:#EF4444}.review-card strong{font-size:14px}.review-card p{font-size:13px;color:#374151;line-height:1.45;margin-top:8px;font-weight:750}.empty{margin:16px;background:white;border-radius:18px;padding:20px;text-align:center;font-weight:900;color:var(--muted);box-shadow:var(--shadow)}
 @media(min-width:760px){body{max-width:820px;margin:0 auto}.subjects{grid-template-columns:repeat(3,1fr)}.dash{grid-template-columns:repeat(4,1fr)}.wide{grid-column:1/-1}}
 @media(display-mode:standalone){.install{display:none}}.hero-actions{flex-wrap:wrap}
+.trail .top{--c:#244568;justify-content:space-between}.trail .panel,.journey{line-height:1.45}.trail .panel{max-width:620px;margin:16px auto;padding:20px}.trail h2,.journey h2{font-size:21px;margin:8px 0 14px}.trail p,.journey p{margin:10px 0 14px}.trail button:not(.navbtn),.journey button{width:100%;margin:6px 0}.trail small{display:block;font-weight:600;margin-top:5px;color:#465975}.trail summary{cursor:pointer;font-weight:bold;margin:12px 0}.journey{border:2px solid #99dfcb;background:#f2fffa}.journey .btn:not(.light),.trail .btn:not(.light){background:#106854}.trail .opt{font-size:17px;color:#21344c}#routes button{text-align:left}#choices{margin:12px 0}.trail strong{color:#116952}
 </style>
 </head>
 <body>
+<div id="road" class="screen trail">
+<div class="top"><button class="navbtn" onclick="goHome()">←</button><b>Minha trilha</b></div>
+<section class="panel"><h2>Por onde vamos começar?</h2><p>Escolha uma matéria. Começamos no 2º ano e ajustamos as perguntas pelas suas respostas. Você pode parar e voltar quando quiser.</p>
+<div id="routes"></div><small>O teste sugere uma aula por assunto. O resultado não define o ano escolar. Só as práticas entram no painel de pontos. O progresso fica neste navegador.</small></section></div>
+<div id="probe" class="screen trail">
+<div class="top"><button class="navbtn" onclick="menu()">←</button><b id="testName"></b><button class="navbtn" onclick="goHome()">🏠</button></div>
+<section class="panel"><strong id="step"></strong><h2 id="promptText"></h2><button class="btn light" id="listen">🔊 Ouvir</button><div id="choices"></div><button class="btn light" onclick="goHome()">Pausar e sair</button></section></div>
+<div id="plan" class="screen trail">
+<div class="top"><button class="navbtn" onclick="menu()">←</button><b id="routeName"></b><button class="navbtn" onclick="goHome()">🏠</button></div>
+<section class="panel"><strong id="targetYear"></strong><h2 id="target"></h2><button class="btn" id="beginLesson"></button>
+<div id="why"></div><details id="details"><summary>Ver explicações</summary><div id="tips"></div></details>
+<button class="btn light" onclick="menu()">Escolher outra matéria</button><button class="btn light" id="again">Refazer teste inicial</button></section></div>
 <div id="home" class="screen active">
   <section class="hero"><span class="hero-emoji">🌟</span><h1>Estudos da Tété</h1><p>Aprender, ouvir, praticar e revisar</p><div class="hero-actions"><button class="chip install" onclick="installApp()">📲 Instalar app</button><button class="chip" onclick="openReviewAll()">📚 Revisar</button><button class="chip" onclick="resetConfirm()">🧹 Zerar testes</button></div></section>
+  <section class="panel journey"><h2>🧭 Minha trilha</h2><p id="journeyInfo"></p><button class="btn" id="journey"></button><button class="btn light" onclick="menu()">Ver todas as matérias</button></section>
   <div class="note"><strong style="font-size:19px">Meu 2º ano</strong><br>Escolha uma aula para começar</div>
   <section class="subjects" id="second"></section>
-  <div class="note">V1.6 · 36 aulas · 252 questões</div>
+  <div class="note">V2.0 · 36 aulas · 252 questões + 54 de avaliação</div>
   <section class="panel"><div class="panel-title"><span>📊 Meu Desempenho</span><span>🏅</span></div><div class="dash"><div class="metric"><strong id="lessonsSeen">0</strong><span>Aulas abertas</span></div><div class="metric"><strong id="totalQ">0</strong><span>Questões</span></div><div class="metric"><strong id="accPct">0%</strong><span>Aproveitamento</span></div><div class="metric"><strong id="starsTotal">0</strong><span>Estrelas</span></div><div class="metric"><strong id="okQ">0</strong><span>Acertos</span></div><div class="metric"><strong id="badQ">0</strong><span>Erros</span></div><div class="metric"><strong id="bestSubj">—</strong><span>Melhor matéria</span></div><div class="metric"><strong id="reviewSubj">—</strong><span>Revisar mais</span></div><div class="metric wide"><span>Desempenho por matéria</span><div class="bars" id="bars"></div></div></div></section>
   <h2 style="margin:16px">Todos os anos</h2><section class="subjects" id="subjects"></section><div class="footer">✨ A criança aprende → escuta → responde → revisa.</div>
 </div>
 <div id="subject" class="screen"><div class="top" id="subjectTop"><button class="navbtn" onclick="goHome()">←</button><div class="top-info"><div class="top-title" id="subjectTitle"></div><div class="top-sub" id="subjectSub"></div></div><button class="navbtn" onclick="goHome()">🏠</button></div><div class="levels" id="levels"></div></div>
 <div id="lesson" class="screen"><div class="top" id="lessonTop"><button class="navbtn" onclick="openSubject(current.subject)">←</button><div class="top-info"><div class="top-title" id="lessonTopTitle">📖 Aula</div><div class="top-sub" id="lessonTopSub"></div></div><button class="navbtn" onclick="goHome()">🏠</button></div><div class="lesson-card" id="lessonCard"></div><div class="lesson-actions"><button class="btn color" id="speakLesson" onclick="speakCurrentLesson()">🔊 Ouvir aula</button><button class="btn" onclick="startQuiz()">🧠 Começar questões</button><button class="btn light" onclick="openSubject(current.subject)">← Voltar para níveis</button><button class="btn light" onclick="goHome()">🏠 Início</button></div></div>
-<div id="quiz" class="screen"><div class="top" id="quizTop"><button class="navbtn" onclick="openLesson(current.subject,current.level)">←</button><div class="top-info"><div class="top-title" id="quizTitle"></div><div class="top-sub" id="quizSub"></div></div><button class="navbtn" onclick="goHome()">🏠</button></div><div class="quizbox"><div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div><div class="progress"><div id="qProg"></div></div><div class="qtext" id="qText"></div><button class="audio" id="qAudio" onclick="speakQuestion()">🔊 Ouvir</button></div><div class="opts" id="opts"></div><div class="feedback" id="feedback"></div><button class="next" id="nextBtn" onclick="nextQuestion()">Próxima →</button></div>
+<div id="quiz" class="screen"><div class="top" id="quizTop"><button class="navbtn" onclick="current.guided?menu():openLesson(current.subject,current.level)">←</button><div class="top-info"><div class="top-title" id="quizTitle"></div><div class="top-sub" id="quizSub"></div></div><button class="navbtn" onclick="goHome()">🏠</button></div><div class="quizbox"><div class="qmeta"><span id="qNum"></span><span id="qScore"></span></div><div class="progress"><div id="qProg"></div></div><div class="qtext" id="qText"></div><button class="audio" id="qAudio" onclick="speakQuestion()">🔊 Ouvir</button></div><div class="opts" id="opts"></div><div class="feedback" id="feedback"></div><button class="next" id="nextBtn" onclick="nextQuestion()">Próxima →</button></div>
 <div id="result" class="screen result"><div class="top" id="resultTop"><button class="navbtn" onclick="openSubject(current.subject)">←</button><div class="top-info"><div class="top-title">Resultado</div><div class="top-sub" id="resultSubTop"></div></div><button class="navbtn" onclick="goHome()">🏠</button></div><div class="big" id="resEmoji">🎉</div><h2 id="resTitle">Muito bem!</h2><div class="score" id="resScoreCircle"><strong id="resScore">0</strong><span id="resTotal">de 5</span></div><div class="msg" id="resMsg"></div><div class="actions"><button class="btn" onclick="openReviewLevel()">📚 Revisar este nível</button><button class="btn color" id="nextAction" onclick="nextLevelOrRepeat()">🚀 Próximo / Refazer</button><button class="btn light" onclick="openSubject(current.subject)">← Voltar para matéria</button><button class="btn light" onclick="goHome()">🏠 Início</button></div></div>
 <div id="review" class="screen"><div class="top" id="reviewTop"><button class="navbtn" onclick="reviewBack()">←</button><div class="top-info"><div class="top-title">📚 Revisão</div><div class="top-sub" id="reviewSub">Questões aplicadas</div></div><button class="navbtn" onclick="goHome()">🏠</button></div><div class="actions" style="padding-top:14px"><button class="btn color" onclick="retryWrong()">🔁 Refazer só as erradas</button></div><div class="review-list" id="reviewList"></div></div>
 <script>
@@ -97,7 +111,7 @@ sci:[[q('Usamos os olhos para...',['ver','ouvir','cheirar','tocar'],0,'Visão é
 bio:[[q('Abelhas ajudam na...',['polinização','natação','chuva','digestão'],0,'Abelhas levam pólen.'),q('Parte que absorve água:',['raiz','flor','folha','fruto'],0,'A raiz absorve água.'),q('Planta é...',['ser vivo','pedra','nuvem','rio'],0,'Planta nasce e cresce.'),q('Folha ajuda na...',['fotossíntese','audição','corrida','natação'],0,'Folhas produzem alimento.'),q('Flor ajuda na...',['reprodução','respiração humana','sono','digestão'],0,'Flor ajuda a formar frutos e sementes.')], [q('Mamíferos...',['amamentam','têm penas','respiram por guelras','não têm sangue'],0,'Mamíferos amamentam.'),q('Ovíparo nasce de...',['ovo','leite','pedra','folha'],0,'Ovíparos nascem de ovos.'),q('Aves têm...',['penas','pelos sempre','guelras','8 patas'],0,'Penas caracterizam aves.'),q('Répteis têm pele...',['com escamas','com penas','com lã','sempre molhada'],0,'Répteis têm escamas.'),q('Caule da planta...',['sustenta','ouve','anda','late'],0,'Caule sustenta e conduz seiva.')], [q('Insetos têm...',['6 patas','8 patas','4 patas','10 patas'],0,'Insetos têm 6 patas.'),q('Aranhas são...',['aracnídeos','insetos','aves','peixes'],0,'Aranhas têm 8 patas.'),q('Peixes respiram por...',['guelras','penas','pulmões humanos','folhas'],0,'Guelras retiram oxigênio da água.'),q('Fungos podem ser...',['decompositores','planetas','metais','rochas'],0,'Fungos decompõem matéria.'),q('Anfíbio exemplo:',['sapo','cachorro','galinha','tubarão'],0,'Sapo é anfíbio.')], [q('Cérebro faz parte do sistema...',['nervoso','digestivo','solar','vegetal'],0,'Sistema nervoso comanda o corpo.'),q('DNA guarda...',['informações genéticas','chuva','calor','som'],0,'DNA carrega informação.'),q('Ossos formam sistema...',['esquelético','respiratório','nervoso','digestivo'],0,'Esqueleto sustenta o corpo.'),q('Digestão começa na...',['boca','orelha','pele','mão'],0,'Mastigação e saliva iniciam digestão.'),q('Insulina regula...',['glicose','cor dos olhos','chuva','altura da árvore'],0,'Insulina controla açúcar no sangue.')], [q('Habitat é...',['local onde vive','tipo de comida','órgão','doença'],0,'Habitat é o lar natural.'),q('Extinção é...',['desaparecimento da espécie','crescimento','sono','nascimento'],0,'Espécie extinta desapareceu.'),q('Teia alimentar tem...',['cadeias interligadas','uma linha só','apenas plantas','apenas rochas'],0,'Teia conecta cadeias.'),q('Gene é parte do...',['DNA','solo','ar','mar'],0,'Genes ficam no DNA.'),q('Mutação é mudança no...',['DNA','som','mapa','caderno'],0,'Mutação altera DNA.')], [q('Célula humana comum tem...',['46 cromossomos','10 cromossomos','8 patas','1 folha'],0,'São 46 cromossomos.'),q('Meiose forma...',['gametas','pedras','folhas','nuvens'],0,'Meiose forma gametas.'),q('Mitose gera células...',['semelhantes','sem DNA','sempre diferentes','sem núcleo sempre'],0,'Mitose faz crescimento e reparo.'),q('Darwin é associado à...',['seleção natural','gravidade somente','lâmpada','telefone'],0,'Darwin propôs seleção natural.'),q('Bioma é...',['grande região com clima e seres típicos','uma célula','um gene','uma sílaba'],0,'Amazônia é bioma.')]],
 log:[[q('2,4,6,8,__',['10','9','11','12'],0,'Soma 2.'),q('Qual não pertence? cão, gato, pedra, peixe',['pedra','cão','gato','peixe'],0,'Pedra não é animal.'),q('Dia é oposto de...',['noite','sol','luz','manhã'],0,'Dia e noite são opostos.'),q('Triângulo tem...',['3 lados','4 lados','5 lados','0 lados'],0,'Triângulo tem 3 lados.'),q('Se hoje é segunda, amanhã é...',['terça','quarta','domingo','sábado'],0,'Depois de segunda vem terça.')], [q('Alto é oposto de...',['baixo','grande','largo','rápido'],0,'Alto e baixo são opostos.'),q('100,90,80,__',['70','60','75','85'],0,'Subtrai 10.'),q('A=1, B=2, E=?',['5','4','6','7'],0,'E é a quinta letra.'),q('Dobro de 6 é...',['12','10','8','6'],0,'Dobro é 2 vezes.'),q('Pássaro voa, peixe...',['nada','corre','lê','voa'],0,'Peixe nada.')], [q('1,1,2,3,5,8,__',['13','12','10','15'],0,'Fibonacci.'),q('Ana > Bia > Carla. Mais nova:',['Carla','Ana','Bia','Todas'],0,'Carla está no final.'),q('Livro tem páginas; casa tem...',['tijolos','água','letras','vento'],0,'Tijolos formam casa.'),q('2x=10, x=',['5','4','6','8'],0,'10 dividido por 2.'),q('Próximo primo após 11:',['13','12','14','15'],0,'13 é primo.')], [q('Todos gatos são animais. Mimi é gato. Mimi é...',['animal','planta','rocha','inseto'],0,'Conclusão lógica.'),q('3 pessoas em 6 dias. 1 pessoa em...',['18 dias','12 dias','9 dias','6 dias'],0,'3 x 6.'),q('1,4,9,16,__',['25','20','24','30'],0,'Quadrados perfeitos.'),q('Se algo está entre 3º e 5º, está em...',['4º','2º','6º','1º'],0,'Entre 3 e 5 vem 4.'),q('Rei está para rainha como pai para...',['mãe','filho','avô','tio'],0,'Relação masculino/feminino.')], [q('Chance de cara em moeda:',['1/2','1/3','1/4','2/3'],0,'Uma chance em duas.'),q('4 times todos contra todos:',['6 partidas','4 partidas','8 partidas','12 partidas'],0,'Combinações de pares.'),q('30% de 30% de 1000 =',['90','60','30','120'],0,'30% de 1000=300; 30% de 300=90.'),q('Negação de “todos voam”:',['algum não voa','nenhum voa','todos não voam','sempre voam'],0,'Negação de todos é algum não.'),q('PA 3,7,11,15,__',['19','18','20','21'],0,'Soma 4.')], [q('Se A implica B, e A ocorreu, então...',['B ocorre','B não ocorre','A é falso','nada'],0,'Modus ponens.'),q('Média 7,8,6,9,5 =',['7','6','8','7,5'],0,'35 dividido por 5.'),q('Sequência 2,6,18,54,__',['162','108','72','216'],0,'Multiplica por 3.'),q('Condição necessária é...',['algo que precisa existir','erro','resultado final','opção impossível'],0,'Sem ela, não acontece.'),q('Dedução usa...',['regras e informações','chute','sorte','desenho apenas'],0,'Dedução usa lógica.')]],
 eng:[[q('Hello significa...',['olá','tchau','azul','dez'],0,'Hello = olá.','en-US'),q('Red é...',['vermelho','azul','verde','preto'],0,'Red = vermelho.','en-US'),q('One é...',['um','dois','três','dez'],0,'One = um.','en-US'),q('Goodbye significa...',['tchau','bom dia','gato','lápis'],0,'Goodbye = tchau.','en-US'),q('Blue é...',['azul','vermelho','amarelo','verde'],0,'Blue = azul.','en-US')], [q('Cat significa...',['gato','cachorro','mãe','lápis'],0,'Cat = gato.','en-US'),q('Dog significa...',['cachorro','gato','pai','mesa'],0,'Dog = cachorro.','en-US'),q('Mother significa...',['mãe','pai','irmão','avó'],0,'Mother = mãe.','en-US'),q('Pencil é...',['lápis','mesa','porta','flor'],0,'Pencil = lápis.','en-US'),q('School significa...',['escola','casa','parque','fazenda'],0,'School = escola.','en-US')], [q('I am happy significa...',['Eu estou feliz','Você corre','Ela lê','Nós comemos'],0,'I am happy = eu estou feliz.','en-US'),q('Run é...',['correr','ler','comer','beber'],0,'Run = correr.','en-US'),q('Read é...',['ler','pular','dormir','nadar'],0,'Read = ler.','en-US'),q('You are my friend significa...',['Você é meu amigo','Eu gosto de leite','Ele corre','Ela dorme'],0,'You are my friend = você é meu amigo.','en-US'),q('Play é...',['brincar/jogar','chorar','cair','abrir'],0,'Play = brincar ou jogar.','en-US')], [q('Apple significa...',['maçã','pão','leite','arroz'],0,'Apple = maçã.','en-US'),q('Head é...',['cabeça','mão','pé','olho'],0,'Head = cabeça.','en-US'),q('Monday é...',['segunda-feira','terça','domingo','sábado'],0,'Monday = segunda-feira.','en-US'),q('Water significa...',['água','fogo','terra','vento'],0,'Water = água.','en-US'),q('I eat an apple significa...',['Eu como uma maçã','Eu corro','Ela lê','Você dorme'],0,'I eat an apple = eu como uma maçã.','en-US')], [q('I like school significa...',['Eu gosto da escola','Eu corro no parque','Eu durmo cedo','Eu tenho um gato'],0,'I like school = eu gosto da escola.','en-US'),q('Big significa...',['grande','pequeno','triste','azul'],0,'Big = grande.','en-US'),q('Beautiful significa...',['bonito','rápido','frio','quente'],0,'Beautiful = bonito.','en-US'),q('Park é...',['parque','escola','casa','rua'],0,'Park = parque.','en-US'),q('Small significa...',['pequeno','grande','feliz','lento'],0,'Small = pequeno.','en-US')], [q('Do you like milk? significa...',['Você gosta de leite?','Você corre?','Ela lê?','Eu durmo?'],0,'Do you like milk? = você gosta de leite?','en-US'),q('Yes, I do significa...',['Sim, eu gosto/faço','Não','Talvez','Nunca'],0,'Yes, I do = sim.','en-US'),q('I study every day significa...',['Eu estudo todos os dias','Eu corro rápido','Eu gosto de maçã','Eu sou alto'],0,'I study every day = eu estudo todos os dias.','en-US'),q('She reads a book significa...',['Ela lê um livro','Ele come pão','Nós brincamos','Você nada'],0,'She reads a book = ela lê um livro.','en-US'),q('Simple present fala sobre...',['rotinas e fatos','somente passado','somente futuro','números'],0,'Simple present é usado para rotinas/fatos.','en-US')]],
-por:[[q('Quais são vogais?',['A, E, I, O, U','B, C, D','M, N, P','R, S, T'],0,'As vogais são A, E, I, O, U.'),q('Casa tem quantas sílabas?',['2','1','3','4'],0,'Ca-sa = 2 sílabas.'),q('B é uma...',['consoante','vogal','frase','pontuação'],0,'B é consoante.'),q('Palavra fácil: bola. Começa com...',['B','A','E','U'],0,'Bola começa com B.'),q('Sílabas formam...',['palavras','números','cores','mapas'],0,'Sílabas formam palavras.')], [q('Frase termina com ponto...',['final','inicial','vogal','letra'],0,'Ponto final encerra frase.'),q('Pergunta usa...',['?','!','.',','],0,'Interrogação indica pergunta.'),q('“Eu estudo.” é uma...',['frase','sílaba','vogal','letra'],0,'Tem sentido completo.'),q('Exclamação mostra...',['emoção','pergunta','silêncio','plural'],0,'! mostra emoção.'),q('Palavras formam...',['frases','números','sons apenas','cores'],0,'Palavras organizadas formam frases.')], [q('Menina é...',['substantivo','verbo','adjetivo','ponto'],0,'Menina dá nome.'),q('Correr é...',['verbo','substantivo','artigo','pronome'],0,'Correr indica ação.'),q('Feliz é...',['adjetivo','verbo','substantivo','sílaba'],0,'Feliz caracteriza.'),q('Casa é...',['substantivo','verbo','pontuação','adjetivo'],0,'Casa é nome de coisa.'),q('Bonito é...',['adjetivo','verbo','substantivo','ponto'],0,'Bonito mostra característica.')], [q('Flor no plural é...',['flores','flors','floris','flore'],0,'Flor → flores.'),q('Alto é antônimo de...',['baixo','grande','forte','feliz'],0,'Alto e baixo são opostos.'),q('Menino no feminino é...',['menina','meninos','meninas','homem'],0,'Masculino/feminino.'),q('Singular indica...',['um','muitos','todos','nenhum sempre'],0,'Singular = um.'),q('Sinônimo de feliz:',['alegre','triste','baixo','frio'],0,'Feliz e alegre têm sentido parecido.')], [q('Interpretar texto é...',['entender o sentido','contar letras só','apagar palavras','desenhar'],0,'Interpretar é compreender.'),q('Ela substitui...',['nome feminino','número','ponto','verbo'],0,'Ela é pronome.'),q('Ortografia é escrever...',['corretamente','rápido','alto','baixo'],0,'Ortografia trata da escrita correta.'),q('Pronome substitui...',['nome','ponto','vírgula','sílaba'],0,'Pronomes substituem nomes.'),q('Texto curto precisa de...',['sentido','só desenhos','só números','nenhum espaço'],0,'Texto comunica sentido.')], [q('Sujeito é...',['de quem se fala','o ponto final','uma sílaba','um número'],0,'Sujeito é o termo sobre quem se declara algo.'),q('Predicado é...',['o que se fala do sujeito','a primeira letra','uma vogal','um sinônimo'],0,'Predicado traz a informação sobre o sujeito.'),q('Em “A menina brinca”, sujeito é...',['A menina','brinca','menina brinca','A'],0,'A menina é de quem se fala.'),q('Classe gramatical de “bonito”:',['adjetivo','verbo','substantivo','artigo'],0,'Bonito caracteriza.'),q('Leitura ajuda na...',['compreensão','subtração somente','respiração','natação'],0,'Ler melhora compreensão.')]]};
+por:[[q('Quais são vogais?',['A, E, I, O, U','B, C, D','M, N, P','R, S, T'],0,'As vogais são A, E, I, O, U.'),q('Casa tem quantas sílabas?',['2','1','3','4'],0,'Ca-sa = 2 sílabas.'),q('B é uma...',['consoante','vogal','frase','pontuação'],0,'B é consoante.'),q('Palavra fácil: bola. Começa com...',['B','A','E','U'],0,'Bola começa com B.'),q('Sílabas formam...',['palavras','números','cores','mapas'],0,'Sílabas formam palavras.')], [q('Para encerrar uma afirmação simples, usamos o ponto...',['final','inicial','vogal','letra'],0,'O ponto final pode encerrar uma afirmação.'),q('Pergunta usa...',['?','!','.',','],0,'Interrogação indica pergunta.'),q('“Eu estudo.” é uma...',['frase','sílaba','vogal','letra'],0,'Tem sentido completo.'),q('Exclamação mostra...',['emoção','pergunta','silêncio','plural'],0,'! mostra emoção.'),q('Palavras formam...',['frases','números','sons apenas','cores'],0,'Palavras organizadas formam frases.')], [q('Menina é...',['substantivo','verbo','adjetivo','ponto'],0,'Menina dá nome.'),q('Correr é...',['verbo','substantivo','artigo','pronome'],0,'Correr indica ação.'),q('Feliz é...',['adjetivo','verbo','substantivo','sílaba'],0,'Feliz caracteriza.'),q('Casa é...',['substantivo','verbo','pontuação','adjetivo'],0,'Casa é nome de coisa.'),q('Bonito é...',['adjetivo','verbo','substantivo','ponto'],0,'Bonito mostra característica.')], [q('Flor no plural é...',['flores','flors','floris','flore'],0,'Flor → flores.'),q('Alto é antônimo de...',['baixo','grande','forte','feliz'],0,'Alto e baixo são opostos.'),q('Menino no feminino é...',['menina','meninos','meninas','homem'],0,'Masculino/feminino.'),q('Singular indica...',['um','muitos','todos','nenhum sempre'],0,'Singular = um.'),q('Sinônimo de feliz:',['alegre','triste','baixo','frio'],0,'Feliz e alegre têm sentido parecido.')], [q('Interpretar texto é...',['entender o sentido','contar letras só','apagar palavras','desenhar'],0,'Interpretar é compreender.'),q('Ela substitui...',['nome feminino','número','ponto','verbo'],0,'Ela é pronome.'),q('Ortografia é escrever...',['corretamente','rápido','alto','baixo'],0,'Ortografia trata da escrita correta.'),q('Pronome substitui...',['nome','ponto','vírgula','sílaba'],0,'Pronomes substituem nomes.'),q('Texto curto precisa de...',['sentido','só desenhos','só números','nenhum espaço'],0,'Texto comunica sentido.')], [q('Sujeito é...',['de quem se fala','o ponto final','uma sílaba','um número'],0,'Sujeito é o termo sobre quem se declara algo.'),q('Predicado é...',['o que se fala do sujeito','a primeira letra','uma vogal','um sinônimo'],0,'Predicado traz a informação sobre o sujeito.'),q('Em “A menina brinca”, sujeito é...',['A menina','brinca','menina brinca','A'],0,'A menina é de quem se fala.'),q('Classe gramatical de “bonito”:',['adjetivo','verbo','substantivo','artigo'],0,'Bonito caracteriza.'),q('Leitura ajuda na...',['compreensão','subtração somente','respiração','natação'],0,'Ler melhora compreensão.')]]};
 function q(q,o,a,e,lang){return{q:q,o:o,a:a,e:e,lang:lang||'pt-BR'}}
 function shuffledQuestion(qq){var opts=[],i;for(i=0;i<qq.o.length;i++){opts.push({text:qq.o[i],correct:i===qq.a})}for(i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=opts[i];opts[i]=opts[j];opts[j]=tmp}var a=0,o=[];for(i=0;i<opts.length;i++){o.push(opts[i].text);if(opts[i].correct)a=i}return{q:qq.q,o:o,a:a,e:qq.e,lang:qq.lang||'pt-BR',original:qq}}
 
@@ -216,7 +230,7 @@ var lastReviewFilter=null;
 var state={progress:{},stats:{},reviews:[],lessons:{},last:{subject:null,level:null},streak:{lastDay:null,days:0}};
 function load(){try{var s=localStorage.getItem('estudosTeteV15');if(s)state=JSON.parse(s)}catch(e){};Object.keys(SUBJECTS).forEach(function(k){if(!state.progress[k])state.progress[k]=0;if(!state.stats[k])state.stats[k]={q:0,ok:0,bad:0,lessons:0,stars:0}})}
 function save(){localStorage.setItem('estudosTeteV15',JSON.stringify(state))}
-function show(id){Array.prototype.forEach.call(document.querySelectorAll('.screen'),function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function show(id){if(window.speechSynthesis)window.speechSynthesis.cancel();Array.prototype.forEach.call(document.querySelectorAll('.screen'),function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function cssColor(k){return SUBJECTS[k].color.replace('var(','').replace(')','')}
 function setTopColor(id,k){document.getElementById(id).style.setProperty('--c',SUBJECTS[k].color)}
 var installEvent;
@@ -225,7 +239,197 @@ function installApp(){
  if(installEvent){var e=installEvent;installEvent=null;e.prompt();return}
  alert('No Android, abra esta página no Chrome. Toque nos três pontos e escolha Adicionar à tela inicial e depois Instalar. Se já instalou, procure Tété nos aplicativos.');
 }
-function renderHome(){load();
+const probes={"math":[{"q":"Qual número vem logo depois de 8?","o":["9","7","10","6"],"skill":"Contagem","e":"Conte mais um a partir de 8.","a":0},
+{"q":"Qual cesta tem mais ovos?","o":["7 ovos","3 ovos","5 ovos","6 ovos"],"skill":"Comparação","e":"Na sequência de números, 7 vem depois de 3, 5 e 6.","a":0},
+{"q":"Lia tinha 4 figurinhas e ganhou 2. Com quantas ficou?","o":["6","2","5","7"],"skill":"Adição","e":"Conte dois passos depois do 4. Primeiro 5 e depois 6.","a":0},
+{"q":"Que número tem 3 dezenas e 4 unidades?","o":["34","43","7","30"],"skill":"Dezenas","e":"Três grupos de dez dão 30. Junte as quatro unidades.","a":0},
+{"q":"Lia colheu 16 mangas e depois mais 7. Quantas colheu ao todo?","o":["23","22","17","9"],"skill":"Adição","e":"Use 4 das 7 para chegar a 20. Ainda faltam 3.","a":0},
+{"q":"Havia 32 ovos. Foram vendidos 8. Quantos sobraram?","o":["24","40","26","30"],"skill":"Subtração","e":"Tire 2 para chegar a 30 e depois tire mais 6.","a":0},
+{"q":"Cinco cestos têm 4 frutas cada. Quantas frutas há?","o":["20","9","16","25"],"skill":"Multiplicação","e":"Some 4 cinco vezes. Conte 4, 8, 12, 16 e 20.","a":0},
+{"q":"Reparta 24 lápis por igual entre 3 crianças. Quantos para cada uma?","o":["8","6","7","9"],"skill":"Divisão","e":"Três grupos de oito formam 24.","a":0},
+{"q":"Qual é o dobro de 13?","o":["26","15","23","39"],"skill":"Dobro","e":"Some 13 com mais 13.","a":0}],"por":[{"q":"Qual palavra começa com a letra M?","o":["Mala","Bola","Foca","Pato"],"skill":"Letra inicial","e":"Em mala, a primeira letra é M.","a":0},
+{"q":"Junte as sílabas BO e LA. O que você leu?","o":["Bola","Bala","Lobo","Bota"],"skill":"Formação de palavras","e":"Leia BO e depois LA, sem parar.","a":0},
+{"q":"Qual palavra tem três sílabas?","o":["Cavalo","Sol","Casa","Pé"],"skill":"Sílabas","e":"Fale devagar e bata três palmas, ca-va-lo.","a":0},
+{"q":"“Lia levou um livro para a rede.” O que Lia levou?","o":["Um livro","Uma rede","Uma bola","Uma bolsa"],"skill":"Leitura","e":"Procure o que aparece logo depois de levou.","a":0},
+{"q":"“Você quer brincar comigo” é uma pergunta. Que sinal falta no final?","o":["Interrogação (?)","Ponto final (.)","Exclamação (!)","Vírgula (,)"],"skill":"Pontuação","e":"Uma pergunta direta termina com o sinal de interrogação.","a":0},
+{"q":"“Bia calçou as botas porque havia lama.” Por que ela calçou as botas?","o":["Havia lama","Era noite","Estava com sono","Ia nadar"],"skill":"Interpretação","e":"A palavra porque apresenta o motivo.","a":0},
+{"q":"Na frase “A arara voou”, qual palavra dá nome ao animal?","o":["arara","voou","A","Não há nome"],"skill":"Substantivo","e":"Arara é o nome do animal.","a":0},
+{"q":"Em “O gato pulou alto”, qual palavra indica a ação?","o":["pulou","gato","alto","O"],"skill":"Verbo","e":"O que o gato fez? Ele pulou.","a":0},
+{"q":"Em “A manga madura caiu”, qual palavra descreve a manga?","o":["madura","caiu","manga","A"],"skill":"Adjetivo","e":"Madura conta como estava a fruta.","a":0}],"sci":[{"q":"Que parte do corpo usamos para ouvir um sino?","o":["Ouvidos","Olhos","Pés","Nariz"],"skill":"Audição","e":"Os ouvidos percebem sons.","a":0},
+{"q":"Qual sentido usamos para ver as cores?","o":["Visão","Tato","Olfato","Paladar"],"skill":"Visão","e":"Os olhos nos ajudam a perceber as cores.","a":0},
+{"q":"O que ilumina a Terra durante o dia?","o":["O Sol","O vento","A areia","A chuva"],"skill":"Luz","e":"A luz do Sol chega à Terra.","a":0},
+{"q":"O que forma uma poça durante a chuva?","o":["Água líquida","Vapor invisível","Pedra","Fumaça"],"skill":"Estados da água","e":"A água líquida escorre e se acumula no chão.","a":0},
+{"q":"Uma poça secou ao sol sem a água escorrer. Para onde foi a água?","o":["Para o ar, como vapor","Para o Sol, como gelo","Para o chão, como luz","Vira areia"],"skill":"Evaporação","e":"A água pode passar do estado líquido para o gasoso.","a":0},
+{"q":"Qual conjunto ajuda uma muda de tomate a crescer?","o":["Água e luz","Só pedras","Só escuridão","Tinta e cola"],"skill":"Necessidades das plantas","e":"A planta usa água e luz para produzir alimento.","a":0},
+{"q":"Quem produz o próprio alimento com a luz do Sol?","o":["Capim","Vaca","Gato","Sapo"],"skill":"Produtores","e":"A planta usa a luz na fotossíntese.","a":0},
+{"q":"Qual animal come principalmente plantas?","o":["Coelho","Onça","Gavião","Tubarão-branco"],"skill":"Herbívoros","e":"O coelho se alimenta de vegetais.","a":0},
+{"q":"O grilo come folhas e o sapo come o grilo. Quem recebe energia ao comer o grilo?","o":["Sapo","Folha","Sol","Solo"],"skill":"Cadeia alimentar","e":"A energia passa do alimento para quem o come.","a":0}],"bio":[{"q":"Qual destes é um ser vivo?","o":["Árvore","Pedra","Copo","Banco"],"skill":"Seres vivos","e":"A árvore nasce e cresce.","a":0},
+{"q":"O que pode brotar quando plantamos uma semente de milho?","o":["Um pé de milho","Uma maçã","Uma pedra","Uma pena"],"skill":"Germinação","e":"Da semente nasce uma planta da mesma espécie.","a":0},
+{"q":"Qual parte de uma árvore costuma ficar debaixo da terra?","o":["Raiz","Flor","Fruto","Folha"],"skill":"Partes da planta","e":"A raiz ajuda a fixar a planta ao solo.","a":0},
+{"q":"Que parte do girassol absorve água do solo?","o":["Raiz","Pétala","Semente seca","Flor"],"skill":"Raízes","e":"As raízes absorvem água do solo.","a":0},
+{"q":"Qual filhote sai de um ovo posto pela mãe?","o":["Pintinho","Bezerro","Gatinho","Cachorrinho"],"skill":"Nascimento","e":"O pintinho cresce dentro do ovo da galinha.","a":0},
+{"q":"O que a vaca produz para alimentar o bezerro?","o":["Leite","Mel","Milho","Ovos"],"skill":"Mamíferos","e":"As fêmeas dos mamíferos produzem leite.","a":0},
+{"q":"Qual animal tem penas?","o":["Pato","Morcego","Borboleta","Abelha"],"skill":"Aves","e":"O pato é uma ave e tem penas.","a":0},
+{"q":"Quantas pernas tem uma formiga adulta?","o":["6","4","8","10"],"skill":"Insetos","e":"Insetos têm três pares de pernas.","a":0},
+{"q":"Qual destes animais é um anfíbio?","o":["Rã","Tartaruga","Peixe-palhaço","Papagaio"],"skill":"Anfíbios","e":"A rã começa a vida como girino.","a":0}],"log":[{"q":"Repita a dupla azul, verde. Azul, verde, azul… Qual cor vem agora?","o":["Verde","Azul","Rosa","Preto"],"skill":"Repetição","e":"Cada dupla termina em verde.","a":0},
+{"q":"Qual item está fora do grupo das frutas?","o":["Sapato","Uva","Pera","Banana"],"skill":"Classificação","e":"Uva, pera e banana são frutas.","a":0},
+{"q":"Conte de um em um. O que vem após 4, 5, 6?","o":["7","5","8","4"],"skill":"Sequências","e":"Some um ao último número.","a":0},
+{"q":"De 3 em 3, complete 3, 6, 9…","o":["12","10","13","15"],"skill":"Padrões","e":"Dê mais um salto de três a partir do 9.","a":0},
+{"q":"Qual é o oposto de cheio?","o":["Vazio","Grande","Pesado","Largo"],"skill":"Opostos","e":"Um copo vazio não tem nada dentro.","a":0},
+{"q":"Voltando de 5 em 5, complete 25, 20, 15…","o":["10","5","20","14"],"skill":"Ordem decrescente","e":"Tire cinco de quinze.","a":0},
+{"q":"A luva protege a mão. Qual peça protege a cabeça ao andar de bicicleta?","o":["Capacete","Meia","Cinto","Bota"],"skill":"Analogias","e":"Compare cada objeto com a parte do corpo que protege.","a":0},
+{"q":"Bia é mais alta que Leo. Leo é mais alto que Duda. Quem é a pessoa mais baixa?","o":["Duda","Bia","Leo","Todos têm a mesma altura"],"skill":"Ordenação","e":"Duda é mais baixa que Leo e Leo é mais baixo que Bia.","a":0},
+{"q":"A asa ajuda a ave a voar. O que ajuda o peixe a nadar?","o":["Nadadeira","Pena","Bico","Casco"],"skill":"Relações","e":"A nadadeira ajuda o peixe a se mover na água.","a":0}],"eng":[{"q":"Que palavra em inglês usamos para dizer olá?","o":["Hello","Bye","Blue","Two"],"skill":"Cumprimentos","e":"Hello é uma saudação.","a":0},
+{"q":"Que cor é blue?","o":["Azul","Verde","Vermelho","Amarelo"],"skill":"Cores","e":"Blue é azul, como o céu de um dia claro.","a":0},
+{"q":"Quantos são two?","o":["2","1","3","4"],"skill":"Números","e":"One é um e two é dois.","a":0},
+{"q":"Que animal é um dog?","o":["Cachorro","Gato","Pato","Peixe"],"skill":"Animais","e":"Dog é cachorro. Cat é gato.","a":0},
+{"q":"Em inglês, qual palavra significa mãe?","o":["Mother","Book","School","Father"],"skill":"Família","e":"Mother é mãe e father é pai.","a":0},
+{"q":"O que significa my pencil?","o":["Meu lápis","Meu livro","Sua escola","Minha mochila"],"skill":"Material escolar","e":"My indica que é meu. Pencil significa lápis.","a":0},
+{"q":"O que significa I can swim?","o":["Eu sei nadar","Eu sei ler","Eu sei correr","Eu sei cantar"],"skill":"Habilidades","e":"Can indica habilidade. Swim é nadar.","a":0},
+{"q":"Qual palavra significa ler?","o":["Read","Run","Jump","Play"],"skill":"Ações","e":"Read é ler. Run é correr.","a":0},
+{"q":"O que significa I am happy?","o":["Estou feliz","Estou triste","Eu corro","Eu desenho"],"skill":"Frases","e":"Happy significa feliz.","a":0}]};
+const el=id=>document.getElementById(id);
+const order=['por','math','sci','bio','log','eng'];
+function paths(){return state.routes||(state.routes={})}
+function syncHome(){
+ current.guided=false;
+ const k=state.recent, r=paths()[k];
+ el('journey').textContent=r?'Continuar • '+SUBJECTS[k].name:'Fazer teste inicial';
+ el('journeyInfo').textContent=r?describe(r,k):'Escolha uma matéria. Responda de 3 a 6 perguntas para descobrir por onde começar.';
+ el('journey').onclick=()=>r?follow(k):menu();
+}
+function describe(r,k){
+ if(!r)return 'Fazer teste inicial';
+ if(r.stage==='test')return 'Teste • '+r.log.length+' respostas salvas';
+ if(r.stage==='done')return 'Trilha concluída • rever conteúdo';
+ if(r.session)return 'Prática • '+r.session.length+' de 7 respondidas';
+ return (r.stage==='lesson'?'Aula sugerida':'Ver resultado')+' • '+TOPICS[k][r.level];
+}
+function menu(){
+ current.guided=false;
+ const box=el('routes');box.innerHTML='';
+ order.forEach(k=>{
+ const b=document.createElement('button'),r=paths()[k];
+ b.className='btn light';b.onclick=()=>follow(k);
+ b.innerHTML=SUBJECTS[k].icon+' '+SUBJECTS[k].name+'<small>'+describe(r,k)+'</small>';
+ box.appendChild(b);
+ });show('road')
+}
+function follow(k){
+ state.recent=k;
+ let r=paths()[k];
+ if(!r)r=paths()[k]={stage:'test',level:1,log:[],history:[]};
+ save();
+ if(r.stage==='test')return ask(k);
+ if(r.stage==='lesson')return guidedLesson(k);
+ report(k)
+}
+function ask(k){
+ const r=paths()[k],i=r.log.length%3, item=probes[k][r.level*3+i];
+ const shuffled=shuffledQuestion(item);
+ el('testName').textContent=SUBJECTS[k].icon+' '+SUBJECTS[k].name;
+ el('step').textContent=(r.log.length<3?'Primeira rodada':'Segunda rodada')+' • '+(i+1)+' de 3';
+ el('promptText').textContent=item.q;
+ el('listen').onclick=()=>speakText(item.q+'. '+shuffled.o.join('. '),'pt-BR');
+ const box=el('choices');box.innerHTML='';
+ let locked=false;
+ shuffled.o.concat('Ainda não sei').forEach((label,n)=>{
+ let b=document.createElement('button');b.className=n===4?'btn light':'opt';b.textContent=label;
+ b.onclick=()=>{
+ if(locked)return;locked=true;
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ r.log.push({level:r.level,id:r.level*3+i,choice:label,ok:n===shuffled.a});
+ if(i===2){
+ const score=r.log.slice(-3).filter(x=>x.ok).length;
+ if(r.log.length===3&&score!==2)r.level=score===3?2:0;
+ else{
+ // Indices 0 to 3 correspond to years 1 to 4.
+ if(r.level===0&&score===3)r.level=1;
+ else if(r.level===2)r.level=score===3?3:score===0?1:2;
+ r.start=r.level;r.stage='report'
+ }}
+ save();box.innerHTML='';
+ el('promptText').textContent='Resposta salva!';
+ el('listen').style.display='none';
+ const next=document.createElement('button');next.className='btn';
+ next.textContent=r.stage==='report'?'Ver minha aula →':'Próxima pergunta →';
+ next.onclick=()=>follow(k);box.appendChild(next)
+ };
+ box.appendChild(b)
+ });el('listen').style.display='';show('probe')
+}
+function report(k){
+ const r=paths()[k], missed=r.log.filter(x=>!x.ok),done=r.stage==='done';
+ el('routeName').textContent=SUBJECTS[k].name;
+ el('target').textContent=done?'Você completou esta trilha!':LESSONS[k][r.level].title;
+ el('targetYear').textContent=(done?'Revisão':'Próxima aula')+' • '+GRADES[r.level];
+ const detail=el('why');detail.innerHTML='';
+ const line=t=>{const p=document.createElement('p');p.textContent=t;detail.appendChild(p)};
+ for(let i=0;i<r.log.length;i+=3){
+ const group=r.log.slice(i,i+3);
+ line('Teste • '+GRADES[group[0].level]+' · '+group.filter(x=>x.ok).length+' de 3 acertos');
+ }
+ line('Ponto de partida sugerido: '+TOPICS[k][r.start]+'.');
+ if(missed.length)line('Para praticar: '+[...new Set(missed.map(x=>probes[k][x.id].skill))].join(', ')+'.');
+ else line('Você acertou todas as perguntas do teste. Vamos experimentar um novo desafio!');
+ const last=r.history.at(-1);
+ if(last){
+ line('Última prática • '+TOPICS[k][last.level]+' · '+last.score+' de 7 acertos.');
+ line(last.note);
+ }
+ const feedback=el('tips');feedback.innerHTML='';
+ const tips=(last?last.missed:missed.map(x=>probes[k][x.id])).map(x=>[x.q,x.e]);
+ tips.forEach(([q,e])=>{
+ const p=document.createElement('p');p.textContent=q+' — '+e;feedback.appendChild(p)
+ });
+ el('details').open=false;el('details').style.display=tips.length?'':'none';
+ el('beginLesson').textContent=done?'Rever última aula':'Começar aula →';
+ el('beginLesson').onclick=()=>{r.stage='lesson';save();guidedLesson(k)};
+ el('again').onclick=()=>{if(confirm('Refazer o teste de '+SUBJECTS[k].name+'? A sugestão será substituída. Os pontos das aulas ficam salvos.')){delete paths()[k];follow(k)}};
+ show('plan')
+}
+function guidedLesson(k){
+ const r=paths()[k];openLesson(k,r.level);current.guided=true;
+ const recent=r.history.at(-1);
+ const hints=recent&&recent.level===r.level?recent.missed:r.log.filter(a=>!a.ok&&a.level===r.level).map(a=>probes[k][a.id]);
+ if(hints.length){
+ const block=document.createElement('div');block.className='lesson-block';
+ const title=document.createElement('h3');title.textContent='🔎 Vamos rever juntos';block.appendChild(title);
+ hints.slice(0,3).forEach(x=>{const p=document.createElement('p');p.textContent=x.q+' — '+x.e;block.appendChild(p)});
+ const read=document.createElement('button');read.className='btn light';read.textContent='🔊 Ouvir revisão';read.onclick=()=>speakText(hints.slice(0,3).map(x=>x.q+'. '+x.e).join('. '),'pt-BR');block.appendChild(read);
+ el('lessonCard').appendChild(block);
+ }
+ if(r.session){
+ current.answers=r.session.slice();current.correct=current.answers.filter(x=>x.ok).length;
+ current.wrong=current.answers.length-current.correct;current.index=current.answers.length;
+ current.reviewQuestions=r.ids.map(i=>Q[k][r.level][i]);
+ if(current.index===7)return finishQuiz();
+ renderQuestion();show('quiz')
+ }
+}
+function startGuided(){
+ const k=current.subject,r=paths()[k],last=r.history.at(-1);
+ const weak=new Set(last&&last.level===r.level?last.missed.map(x=>x.q):[]);
+ r.ids=Q[k][r.level].map((_,i)=>i).sort((a,b)=>Number(weak.has(Q[k][r.level][b].q))-Number(weak.has(Q[k][r.level][a].q)));
+ r.session=[];current.reviewQuestions=r.ids.map(i=>Q[k][r.level][i]);save()
+}
+function advanceRoute(){
+ const k=current.subject,r=paths()[k],level=current.level,score=current.correct;
+ const prior=r.history.at(-1);
+ r.stage='report';
+ let note='Vamos rever a aula. As perguntas que precisaram de ajuda vêm primeiro.';
+ if(score>=6){
+ if(level===5){r.stage='done';note='Você chegou ao fim das aulas disponíveis nesta matéria.'}
+ else{r.level++;note='Você acertou pelo menos 6 de 7. Vamos seguir para o próximo assunto.'}
+ }else if(level>0&&score<=3&&prior&&prior.level===level&&prior.score<=3){
+ r.level--;note='Depois de duas rodadas difíceis, vamos retomar a base e tentar de novo.';
+ }
+ r.history.push({level,score,note,missed:current.answers.filter(a=>!a.ok).map(a=>({q:a.question,e:a.explanation}))});
+ r.history=r.history.slice(-8);delete r.session;delete r.ids;
+ state.progress[k]=Math.max(state.progress[k],r.level);
+}
+
+function renderHome(){load();syncHome();
  var quick=document.getElementById('second');quick.innerHTML='';
  ['por','math','sci','bio','log','eng'].forEach(function(k){
  var b=document.createElement('button'),s=SUBJECTS[k];b.className='subject';b.style.setProperty('--c',s.color);
@@ -237,23 +441,23 @@ function renderDashboard(){var total=0,ok=0,bad=0,less=0,stars=0,best='—',wors
 function goHome(){save();renderHome()}
 function openSubject(k){current.subject=k;setTopColor('subjectTop',k);document.getElementById('subjectTitle').textContent=SUBJECTS[k].icon+' '+SUBJECTS[k].name;document.getElementById('subjectSub').textContent='Escolha o ano: aula rápida antes do quiz';var levels=document.getElementById('levels');levels.innerHTML='';for(var i=0;i<6;i++){(function(i){var div=document.createElement('div');div.className='level '+(i===(state.progress[k]||0)?'current':'');div.style.setProperty('--c',SUBJECTS[k].color);var st=state.stats[k],stars=levelStars(k,i);div.onclick=function(){openLesson(k,i)};div.innerHTML='<div class="badge">'+(i+1)+'º</div><div class="lvltext"><strong>'+GRADES[i]+' — '+TOPICS[k][i]+'</strong><p>📖 Aula + 🧠 '+Q[k][i].length+' questões + 📚 revisão</p><div class="stars">'+stars+'</div></div><button class="play">Abrir</button>';levels.appendChild(div)})(i)}show('subject')}
 function levelStars(k,i){var score=state.progress[k]>i?3:0;var res='';for(var n=0;n<3;n++)res+=n<score?'⭐':'☆';return res}
-function openLesson(k,i){current.subject=k;current.level=i;current.index=0;current.correct=0;current.wrong=0;current.answers=[];current.reviewMode=false;current.reviewQuestions=null;setTopColor('lessonTop',k);var l=LESSONS[k][i];document.getElementById('lessonTopSub').textContent=SUBJECTS[k].name+' • '+GRADES[i];document.getElementById('speakLesson').style.setProperty('--c',SUBJECTS[k].color);document.getElementById('lessonCard').style.setProperty('--c',SUBJECTS[k].color);var pic=(ILLUSTRATIONS[k]&&ILLUSTRATIONS[k][i])?ILLUSTRATIONS[k][i]:[SUBJECTS[k].icon,'Aprender','Ilustração da aula'];document.getElementById('lessonCard').innerHTML='<div class="lesson-label">📖 Aula rápida</div><div class="lesson-title">'+l.title+'</div><div class="lesson-sub">'+SUBJECTS[k].icon+' '+SUBJECTS[k].name+' — '+GRADES[i]+'</div><div class="lesson-illustration"><span class="bigpic">'+pic[0]+'</span><div class="flow">'+pic[1]+'</div><div class="cap">'+pic[2]+'</div></div><div class="lesson-block"><h3>O que vamos aprender</h3><p>'+l.text+'</p></div><div class="lesson-block"><h3>🌟 Palavra-chave</h3><div class="keyword">'+l.keyword+'</div></div><div class="lesson-block"><h3>👀 Exemplo</h3><p>'+l.example+'</p></div><div class="lesson-block"><h3>💡 Vamos praticar</h3><p>'+l.practice+'</p></div><div class="mini-actions"><button class="btn small color" onclick="speakCurrentLesson()">🔊 Ouvir aula</button><button class="btn small light" onclick="startQuiz()">🧠 Começar</button></div>';markLessonSeen(k,i);show('lesson')}
+function openLesson(k,i){current.guided=false;current.subject=k;current.level=i;current.index=0;current.correct=0;current.wrong=0;current.answers=[];current.reviewMode=false;current.reviewQuestions=null;setTopColor('lessonTop',k);var l=LESSONS[k][i];document.getElementById('lessonTopSub').textContent=SUBJECTS[k].name+' • '+GRADES[i];document.getElementById('speakLesson').style.setProperty('--c',SUBJECTS[k].color);document.getElementById('lessonCard').style.setProperty('--c',SUBJECTS[k].color);var pic=(ILLUSTRATIONS[k]&&ILLUSTRATIONS[k][i])?ILLUSTRATIONS[k][i]:[SUBJECTS[k].icon,'Aprender','Ilustração da aula'];document.getElementById('lessonCard').innerHTML='<div class="lesson-label">📖 Aula rápida</div><div class="lesson-title">'+l.title+'</div><div class="lesson-sub">'+SUBJECTS[k].icon+' '+SUBJECTS[k].name+' — '+GRADES[i]+'</div><div class="lesson-illustration"><span class="bigpic">'+pic[0]+'</span><div class="flow">'+pic[1]+'</div><div class="cap">'+pic[2]+'</div></div><div class="lesson-block"><h3>O que vamos aprender</h3><p>'+l.text+'</p></div><div class="lesson-block"><h3>🌟 Palavra-chave</h3><div class="keyword">'+l.keyword+'</div></div><div class="lesson-block"><h3>👀 Exemplo</h3><p>'+l.example+'</p></div><div class="lesson-block"><h3>💡 Vamos praticar</h3><p>'+l.practice+'</p></div><div class="mini-actions"><button class="btn small color" onclick="speakCurrentLesson()">🔊 Ouvir aula</button><button class="btn small light" onclick="startQuiz()">🧠 Começar</button></div>';markLessonSeen(k,i);show('lesson')}
 function markLessonSeen(k,i){var id=k+'_'+i;if(!state.lessons[id]){state.lessons[id]=true;state.stats[k].lessons++;state.last={subject:k,level:i};save()}}
 function speakText(text,lang){try{window.speechSynthesis.cancel();var msg=new SpeechSynthesisUtterance(text);msg.lang=lang||'pt-BR';msg.rate=.9;window.speechSynthesis.speak(msg)}catch(e){alert('Áudio não disponível neste navegador.')}}
 function speakCurrentLesson(){var l=LESSONS[current.subject][current.level];speakText(l.title+'. '+l.text+'. Palavra-chave: '+l.keyword+'. '+l.example+'. Vamos praticar. '+l.practice,'pt-BR')}
-function startQuiz(){current.reviewMode=false;current.index=0;current.correct=0;current.wrong=0;current.answers=[];current.reviewQuestions=null;renderQuestion();show('quiz')}
+function startQuiz(){current.reviewMode=false;current.index=0;current.correct=0;current.wrong=0;current.answers=[];current.reviewQuestions=null;if(current.guided)startGuided();renderQuestion();show('quiz')}
 function renderQuestion(){var k=current.subject,i=current.level,arr=current.reviewQuestions||Q[k][i],base=arr[current.index],qq=shuffledQuestion(base);current.activeQuestion=qq;setTopColor('quizTop',k);document.getElementById('quizTitle').textContent=SUBJECTS[k].icon+' '+SUBJECTS[k].name;document.getElementById('quizSub').textContent=GRADES[i]+' • '+TOPICS[k][i];document.getElementById('qNum').textContent=(current.index+1)+'/'+arr.length;document.getElementById('qScore').textContent=current.correct+'✓ '+current.wrong+'✗';document.getElementById('qProg').style.width=((current.index)/arr.length*100)+'%';document.getElementById('qProg').style.background=SUBJECTS[k].color;document.getElementById('qText').textContent=qq.q;document.getElementById('qAudio').style.background=SUBJECTS[k].color;document.getElementById('feedback').className='feedback';document.getElementById('feedback').innerHTML='';document.getElementById('nextBtn').className='next';var opts=document.getElementById('opts');opts.innerHTML='';qq.o.forEach(function(o,idx){var b=document.createElement('button');b.className='opt';b.onclick=function(){answer(idx)};b.innerHTML='<span class="letter">'+String.fromCharCode(65+idx)+'</span><span>'+o+'</span>';opts.appendChild(b)})}
 function speakQuestion(){var qq=current.activeQuestion;if(!qq){var arr=current.reviewQuestions||Q[current.subject][current.level];qq=arr[current.index]}speakText(qq.q+'. '+qq.o.join('. '),qq.lang||'pt-BR')}
-function answer(idx){if(current.answers.length>current.index)return;var qq=current.activeQuestion;if(!qq){var arr=current.reviewQuestions||Q[current.subject][current.level];qq=arr[current.index]}var buttons=document.querySelectorAll('#opts .opt');Array.prototype.forEach.call(buttons,function(b,n){b.classList.add('disabled');if(n===qq.a)b.classList.add('correct');if(n===idx&&n!==qq.a)b.classList.add('wrong')});var ok=idx===qq.a;if(ok)current.correct++;else current.wrong++;var fb=document.getElementById('feedback');fb.className='feedback show '+(ok?'':'bad');fb.innerHTML=(ok?'✅ Muito bem! ':'❌ Vamos revisar. ')+'<br><b>Resposta correta:</b> '+qq.o[qq.a]+'<br><b>Explicação:</b> '+qq.e+' <button class="audio" style="margin-top:8px;background:'+SUBJECTS[current.subject].color+'" onclick="speakText(\''+escapeJs(qq.e)+'\',\'pt-BR\')">🔊 Ouvir explicação</button>';current.answers.push({subject:current.subject,level:current.level,topic:TOPICS[current.subject][current.level],question:qq.q,chosen:qq.o[idx],correct:qq.o[qq.a],explanation:qq.e,ok:ok,lang:qq.lang||'pt-BR',ts:new Date().toISOString()});document.getElementById('qScore').textContent=current.correct+'✓ '+current.wrong+'✗';document.getElementById('nextBtn').className='next show'}
+function answer(idx){if(current.answers.length>current.index)return;var qq=current.activeQuestion;if(!qq){var arr=current.reviewQuestions||Q[current.subject][current.level];qq=arr[current.index]}var buttons=document.querySelectorAll('#opts .opt');Array.prototype.forEach.call(buttons,function(b,n){b.classList.add('disabled');if(n===qq.a)b.classList.add('correct');if(n===idx&&n!==qq.a)b.classList.add('wrong')});var ok=idx===qq.a;if(ok)current.correct++;else current.wrong++;var fb=document.getElementById('feedback');fb.className='feedback show '+(ok?'':'bad');fb.innerHTML=(ok?'✅ Muito bem! ':'❌ Vamos revisar. ')+'<br><b>Resposta correta:</b> '+qq.o[qq.a]+'<br><b>Explicação:</b> '+qq.e+' <button class="audio" style="margin-top:8px;background:'+SUBJECTS[current.subject].color+'" onclick="speakText(\''+escapeJs(qq.e)+'\',\'pt-BR\')">🔊 Ouvir explicação</button>';current.answers.push({subject:current.subject,level:current.level,topic:TOPICS[current.subject][current.level],question:qq.q,chosen:qq.o[idx],correct:qq.o[qq.a],explanation:qq.e,ok:ok,lang:qq.lang||'pt-BR',ts:new Date().toISOString()});if(current.guided){paths()[current.subject].session=current.answers.slice();save()}document.getElementById('qScore').textContent=current.correct+'✓ '+current.wrong+'✗';document.getElementById('nextBtn').className='next show'}
 function escapeJs(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ')}
-function nextQuestion(){var arr=current.reviewQuestions||Q[current.subject][current.level];current.index++;if(current.index>=arr.length){finishQuiz()}else{renderQuestion()}}
-function finishQuiz(){var k=current.subject,total=current.answers.length,ok=current.correct;state.stats[k].q+=total;state.stats[k].ok+=ok;state.stats[k].bad+=current.wrong;var pct=total?ok/total:0,stars=pct>=.8?3:pct>=.6?2:pct>=.4?1:0;state.stats[k].stars+=stars;if(!current.reviewMode&&pct>=.6&&state.progress[k]<=current.level){state.progress[k]=Math.min(5,current.level+1)}state.reviews=state.reviews.concat(current.answers);if(state.reviews.length>120)state.reviews=state.reviews.slice(state.reviews.length-120);save();setTopColor('resultTop',k);document.getElementById('resultSubTop').textContent=SUBJECTS[k].name+' • '+GRADES[current.level];document.getElementById('resScoreCircle').style.background=SUBJECTS[k].color;document.getElementById('resScore').textContent=ok;document.getElementById('resTotal').textContent='de '+total;document.getElementById('resEmoji').textContent=pct>=.8?'🎉':pct>=.6?'👏':'📚';document.getElementById('resTitle').textContent=pct>=.8?'Excelente!':pct>=.6?'Bom trabalho!':'Vamos estudar mais um pouco';document.getElementById('resMsg').innerHTML='<b>Resultado:</b> '+ok+' acertos e '+current.wrong+' erros.<br><b>Estrelas:</b> '+('⭐'.repeat(stars)||'☆')+'<br><b>Dica:</b> revise as explicações e tente novamente as questões erradas.';document.getElementById('nextAction').textContent=current.level===1?'📖 Escolher outra aula':'🚀 Próximo / Refazer';show('result')}
-function nextLevelOrRepeat(){if(current.level===1){goHome();return}var next=Math.min(5,current.level+1);if(next!==current.level)openLesson(current.subject,next);else openLesson(current.subject,current.level)}
+function nextQuestion(){if(current.answers.length!==current.index+1)return;var arr=current.reviewQuestions||Q[current.subject][current.level];current.index++;if(current.index>=arr.length){finishQuiz()}else{renderQuestion()}}
+function finishQuiz(){var k=current.subject,total=current.answers.length,ok=current.correct;state.stats[k].q+=total;state.stats[k].ok+=ok;state.stats[k].bad+=current.wrong;var pct=total?ok/total:0,stars=pct>=.8?3:pct>=.6?2:pct>=.4?1:0;state.stats[k].stars+=stars;if(current.guided)advanceRoute();else if(!current.reviewMode&&pct>=.6&&state.progress[k]<=current.level){state.progress[k]=Math.min(5,current.level+1)}state.reviews=state.reviews.concat(current.answers);if(state.reviews.length>120)state.reviews=state.reviews.slice(state.reviews.length-120);save();setTopColor('resultTop',k);document.getElementById('resultSubTop').textContent=SUBJECTS[k].name+' • '+GRADES[current.level];document.getElementById('resScoreCircle').style.background=SUBJECTS[k].color;document.getElementById('resScore').textContent=ok;document.getElementById('resTotal').textContent='de '+total;document.getElementById('resEmoji').textContent=pct>=.8?'🎉':pct>=.6?'👏':'📚';document.getElementById('resTitle').textContent=pct>=.8?'Excelente!':pct>=.6?'Bom trabalho!':'Vamos estudar mais um pouco';document.getElementById('resMsg').innerHTML='<b>Resultado:</b> '+ok+' acertos e '+current.wrong+' erros.<br><b>Estrelas:</b> '+('⭐'.repeat(stars)||'☆')+'<br><b>Dica:</b> revise as explicações e tente novamente as questões erradas.';document.getElementById('nextAction').textContent=current.level===1?'📖 Escolher outra aula':'🚀 Próximo / Refazer';if(current.reviewMode)el('nextAction').textContent='Voltar ao início';if(current.guided){el('nextAction').textContent='Ver próxima aula →';el('resMsg').textContent=paths()[k].history.at(-1).note}show('result')}
+function nextLevelOrRepeat(){if(current.guided)return report(current.subject);if(current.reviewMode)return goHome();if(current.level===1){goHome();return}var next=Math.min(5,current.level+1);if(next!==current.level)openLesson(current.subject,next);else openLesson(current.subject,current.level)}
 function openReviewLevel(){lastReviewFilter='level';renderReview(current.answers,'Questões deste nível')}
-function openReviewAll(){lastReviewFilter='all';renderReview(state.reviews.slice().reverse(),'Todas as questões aplicadas')}
+function openReviewAll(){current.guided=false;lastReviewFilter='all';renderReview(state.reviews.slice().reverse(),'Todas as questões aplicadas')}
 function renderReview(list,subtitle){document.getElementById('reviewSub').textContent=subtitle;var k=current.subject||'math';setTopColor('reviewTop',k);var box=document.getElementById('reviewList');box.innerHTML='';if(!list||!list.length){box.innerHTML='<div class="empty">Ainda não há questões para revisar.</div>';show('review');return}list.forEach(function(r){var c=document.createElement('div');c.className='review-card '+(r.ok?'':'bad');c.innerHTML='<strong>'+(SUBJECTS[r.subject]?SUBJECTS[r.subject].icon+' '+SUBJECTS[r.subject].name:'')+' • '+GRADES[r.level]+' • '+r.topic+'</strong><p><b>Questão:</b> '+r.question+'</p><p><b>Sua resposta:</b> '+r.chosen+' '+(r.ok?'✅':'❌')+'</p><p><b>Correta:</b> '+r.correct+'</p><p><b>Explicação:</b> '+r.explanation+'</p><button class="btn small light" onclick="speakText(\''+escapeJs(r.explanation)+'\',\''+(r.lang||'pt-BR')+'\')">🔊 Ouvir explicação</button>';box.appendChild(c)});show('review')}
 function reviewBack(){if(lastReviewFilter==='level')show('result');else goHome()}
-function retryWrong(){var wrong=(lastReviewFilter==='level'?current.answers:state.reviews).filter(function(r){return !r.ok});if(!wrong.length){alert('Não há questões erradas para refazer.');return}current.reviewMode=true;current.reviewQuestions=wrong.map(function(r){return q(r.question,[r.correct,r.chosen,'Não sei','Revisar aula'],0,r.explanation,r.lang)});current.index=0;current.correct=0;current.wrong=0;current.answers=[];renderQuestion();show('quiz')}
+function retryWrong(){current.guided=false;var wrong=(lastReviewFilter==='level'?current.answers:state.reviews).filter(function(r){return !r.ok});if(!wrong.length){alert('Não há questões erradas para refazer.');return}current.subject=wrong[0].subject;current.level=wrong[0].level;current.reviewMode=true;current.reviewQuestions=wrong.map(function(r){return q(r.question,[r.correct,r.chosen,'Não sei','Revisar aula'],0,r.explanation,r.lang)});current.index=0;current.correct=0;current.wrong=0;current.answers=[];renderQuestion();show('quiz')}
 function resetConfirm(){if(confirm('Zerar dados de teste/desempenho deste app?')){localStorage.removeItem('estudosTeteV15');state={progress:{},stats:{},reviews:[],lessons:{},last:{subject:null,level:null},streak:{lastDay:null,days:0}};renderHome()}}
 load();renderHome();if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./service-worker.js').catch(function(){})})}
 </script>
