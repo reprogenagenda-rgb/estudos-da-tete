@@ -1,4 +1,4 @@
-const CACHE_NAME = 'estudos-da-tete-at-v2-0-cache-v1';
+const CACHE_NAME = 'estudos-da-tete-at-v2-1-cache-v1';
 
 const FILES_TO_CACHE = [
   './',
