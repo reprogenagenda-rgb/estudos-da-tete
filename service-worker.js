@@ -1,4 +1,4 @@
-const CACHE_NAME = 'estudos-da-tete-at-v1-5-cache-v3';
+const CACHE_NAME = 'estudos-da-tete-at-v1-6-cache-v1';
 
 const FILES_TO_CACHE = [
   './',
@@ -23,7 +23,7 @@ self.addEventListener('activate', function(event) {
     caches.keys().then(function(keys) {
       return Promise.all(
         keys.map(function(key) {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith('estudos-da-tete-at-') && key !== CACHE_NAME) {
             return caches.delete(key);
           }
         })
@@ -38,9 +38,9 @@ self.addEventListener('fetch', function(event) {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then(function(response) {
+    caches.open(CACHE_NAME).then(cache => cache.match(event.request)).then(function(response) {
       return response || fetch(event.request).catch(function() {
-        return caches.match('./index.html');
+        return caches.open(CACHE_NAME).then(cache => cache.match('./index.html'));
       });
     })
   );
