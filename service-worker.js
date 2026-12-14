@@ -1,4 +1,4 @@
-const CACHE_NAME = 'estudos-da-tete-at-v1-6-cache-v1';
+const CACHE_NAME = 'estudos-da-tete-at-v2-0-cache-v1';
 
 const FILES_TO_CACHE = [
   './',
@@ -13,7 +13,7 @@ self.addEventListener('install', function(event) {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(FILES_TO_CACHE);
+      return cache.addAll(FILES_TO_CACHE.map(path => new Request(path, {cache:"reload"})));
     })
   );
 });
@@ -37,6 +37,13 @@ self.addEventListener('activate', function(event) {
 self.addEventListener('fetch', function(event) {
   if (event.request.method !== 'GET') return;
 
+  if (event.request.mode === 'navigate') {
+    event.respondWith(fetch(event.request, {cache:"no-cache"}).then(response => {
+      if (!response.ok) throw new Error('Offline');
+      return response;
+    }).catch(() => caches.open(CACHE_NAME).then(cache => cache.match('./index.html'))));
+    return;
+  }
   event.respondWith(
     caches.open(CACHE_NAME).then(cache => cache.match(event.request)).then(function(response) {
       return response || fetch(event.request).catch(function() {
