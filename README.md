@@ -1,6 +1,13 @@
-# Estudos da Tété / AT V1.5
+# Estudos da Tété / AT V1.6
 
 App educativo infantil em PWA para GitHub Pages.
+
+## O que mudou na V1.6
+
+- 36 práticas guiadas com leitura em voz alta, uma por matéria e ano.
+- 72 novas questões comentadas. Cada aula agora tem sete perguntas, totalizando 252.
+- O histórico da V1.5 continua disponível no mesmo navegador e endereço.
+- O cache offline da Tété é atualizado sem excluir caches de outros aplicativos.
 
 ## O que mudou na V1.5
 
@@ -37,7 +44,7 @@ icons/icon-512.png
 ## Mensagem de commit sugerida
 
 ```text
-Atualiza Estudos da Tété V1.5 com aulas ilustradas e respostas misturadas
+Atualiza Estudos da Tété V1.6 com prática guiada e 252 questões
 ```
 
 ## Checklist de aprovação
